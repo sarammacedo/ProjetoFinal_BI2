@@ -1,0 +1,147 @@
+table fRecebimentos
+	lineageTag: 15cada0d-bb57-4041-8568-c8665cd933e9
+
+	column 'Nome da Origem'
+		dataType: string
+		lineageTag: 5fb97476-818b-42e0-a9b4-9751bda21dc4
+		summarizeBy: none
+		sourceColumn: Nome da Origem
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Favorecido'
+		dataType: string
+		lineageTag: 2238ba31-a7b7-488c-9a70-6220a750f650
+		summarizeBy: none
+		sourceColumn: Código Favorecido
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Favorecido'
+		dataType: string
+		lineageTag: 5561852c-3c53-46bb-9f73-a28686c1894a
+		summarizeBy: none
+		sourceColumn: Nome Favorecido
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sigla UF'
+		dataType: string
+		lineageTag: 35fcd7cd-5b31-4ec9-975c-f3bd191251ca
+		summarizeBy: none
+		sourceColumn: Sigla UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Município'
+		dataType: string
+		lineageTag: c7ed02f8-a06f-46d2-9f6e-ca89a7eb3cb4
+		summarizeBy: none
+		sourceColumn: Nome Município
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Órgão Superior'
+		dataType: int64
+		formatString: 0
+		lineageTag: 118d29a4-89f3-4f4c-ba05-69f74f858691
+		summarizeBy: sum
+		sourceColumn: Código Órgão Superior
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Órgão Superior'
+		dataType: string
+		lineageTag: 77072bd6-9cbc-48ba-b3ee-c222299fe016
+		summarizeBy: none
+		sourceColumn: Nome Órgão Superior
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Órgão'
+		dataType: int64
+		formatString: 0
+		lineageTag: 60be8692-d990-4ba1-ad96-23bf0023e0f2
+		summarizeBy: sum
+		sourceColumn: Código Órgão
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Órgão'
+		dataType: string
+		lineageTag: cd920c86-bd0d-4fc5-b428-020124ce8bfb
+		summarizeBy: none
+		sourceColumn: Nome Órgão
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Unidade Gestora'
+		dataType: int64
+		formatString: 0
+		lineageTag: 231734df-7c1e-4969-8a49-82b7060e5366
+		summarizeBy: sum
+		sourceColumn: Código Unidade Gestora
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Unidade Gestora'
+		dataType: string
+		lineageTag: 227ce643-d4a8-4f59-a8ef-29e8bb71bd57
+		summarizeBy: none
+		sourceColumn: Nome Unidade Gestora
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano e mês do lançamento'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9343f106-ef9a-4ea6-a6c6-2e7e0ddbb386
+		summarizeBy: none
+		sourceColumn: Ano e mês do lançamento
+
+		variation Variação
+			isDefault
+			relationship: 6b3c2538-fa1a-48bc-898e-ae2e91491dbf
+			defaultHierarchy: LocalDateTable_f72feae5-61cf-4fb6-b2a2-c230152b3951.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Valor Recebido'
+		dataType: double
+		lineageTag: 80f7e4fc-3a52-40b5-95e9-5f9877135c77
+		summarizeBy: sum
+		sourceColumn: Valor Recebido
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fRecebimentos = m
+		mode: import
+		source =
+				let
+				    Fonte = Folder.Files("C:\Users\claud\Documents\FinalBI2\Dados"),
+				    #"Arquivos Ocultos Filtrados1" = Table.SelectRows(Fonte, each [Attributes]?[Hidden]? <> true),
+				    #"Invocar Função Personalizada1" = Table.AddColumn(#"Arquivos Ocultos Filtrados1", "Transformar Arquivo", each #"Transformar Arquivo"([Content])),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Invocar Função Personalizada1", {"Name", "Nome da Origem"}),
+				    #"Outras Colunas Removidas1" = Table.SelectColumns(#"Colunas Renomeadas1", {"Nome da Origem", "Transformar Arquivo"}),
+				    #"Erros Removidos1" = Table.RemoveRowsWithErrors(#"Outras Colunas Removidas1", {"Transformar Arquivo"}),
+				    #"Coluna de Tabela Expandida1" = Table.ExpandTableColumn(#"Erros Removidos1", "Transformar Arquivo", Table.ColumnNames(#"Transformar Arquivo"(#"Arquivo de Amostra"))),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna de Tabela Expandida1",{{"Nome da Origem", type text}, {"Código Favorecido", type text}, {"Nome Favorecido", type text}, {"Sigla UF", type text}, {"Nome Município", type text}, {"Código Órgão Superior", Int64.Type}, {"Nome Órgão Superior", type text}, {"Código Órgão", Int64.Type}, {"Nome Órgão", type text}, {"Código Unidade Gestora", Int64.Type}, {"Nome Unidade Gestora", type text}, {"Ano e mês do lançamento", type date}, {"Valor Recebido", type number}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each true),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Linhas Filtradas","202401_RecebimentosRecursosPorFavorecido.csv","202401",Replacer.ReplaceText,{"Nome da Origem"}),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Valor Substituído", each true),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Linhas Filtradas1","202402_RecebimentosRecursosPorFavorecido.csv","202402",Replacer.ReplaceText,{"Nome da Origem"}),
+				    #"Valor Substituído2" = Table.ReplaceValue(#"Valor Substituído1","202501_RecebimentosRecursosPorFavorecido.csv","202501",Replacer.ReplaceText,{"Nome da Origem"}),
+				    #"Valor Substituído3" = Table.ReplaceValue(#"Valor Substituído2","202502_RecebimentosRecursosPorFavorecido.csv","202502",Replacer.ReplaceText,{"Nome da Origem"}),
+				    #"Valor Substituído4" = Table.ReplaceValue(#"Valor Substituído3","202601_RecebimentosRecursosPorFavorecido.csv","202601",Replacer.ReplaceText,{"Nome da Origem"}),
+				    #"Valor Substituído5" = Table.ReplaceValue(#"Valor Substituído4","202602_RecebimentosRecursosPorFavorecido.csv","202602",Replacer.ReplaceText,{"Nome da Origem"})
+				in
+				    #"Valor Substituído5"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

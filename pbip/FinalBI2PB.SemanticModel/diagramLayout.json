@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 822.85714285714289,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 487.71428571428561,
+            "y": 203.8392857142855
+          },
+          "nodeIndex": "fRecebimentos",
+          "nodeLineageTag": "15cada0d-bb57-4041-8568-c8665cd933e9",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 217.55357142857127
+          },
+          "nodeIndex": "dFavorecido",
+          "nodeLineageTag": "f695af0b-92db-445d-90f1-e40e4a90b317",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 900.00000000000011,
+            "y": 195.267857142857
+          },
+          "nodeIndex": "dLocalidade",
+          "nodeLineageTag": "e0ca0450-d5bc-4600-9f1b-24a1d601355c",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 429.4285714285715,
+            "y": 569.26785714285688
+          },
+          "nodeIndex": "dOrgao",
+          "nodeLineageTag": "1570e881-d9d4-44e2-9686-5ee181f977a9",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1468,
+            "y": 364.19642857142838
+          },
+          "nodeIndex": "medidas",
+          "nodeLineageTag": "de0a0da5-77ff-4bd6-96eb-467f3b03214a",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1752,
+            "y": 224.58928571428567
+          },
+          "nodeIndex": "rls_seguranca",
+          "nodeLineageTag": "a4f6ef82-0e0f-4d37-a3f3-9e501118a143",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 70,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

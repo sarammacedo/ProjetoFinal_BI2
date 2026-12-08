@@ -1,0 +1,20 @@
+relationship 6b3c2538-fa1a-48bc-898e-ae2e91491dbf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fRecebimentos.'Ano e mês do lançamento'
+	toColumn: LocalDateTable_f72feae5-61cf-4fb6-b2a2-c230152b3951.Date
+
+relationship 1185ab66-48ff-f958-7b13-9331f9ea64f5
+	toCardinality: many
+	fromColumn: fRecebimentos.'Código Favorecido'
+	toColumn: dFavorecido.'Código Favorecido'
+
+relationship bc614c77-b39a-e315-62a6-2cebdc45123c
+	toCardinality: many
+	fromColumn: fRecebimentos.'Nome Município'
+	toColumn: dLocalidade.'Nome Município'
+
+relationship 85a11469-ea70-8b69-2ab5-5f0bbc65e7d3
+	toCardinality: many
+	fromColumn: fRecebimentos.'Nome Órgão'
+	toColumn: dOrgao.'Nome Órgão'
+

@@ -1,0 +1,54 @@
+table rls_seguranca
+	lineageTag: a4f6ef82-0e0f-4d37-a3f3-9e501118a143
+
+	column Email
+		dataType: string
+		lineageTag: 98c79d19-0ba2-41bc-9083-60b098a7ba5c
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column Perfil
+		dataType: string
+		lineageTag: 68cba6e1-bcec-4115-bac6-f3e6f9c7a12b
+		summarizeBy: none
+		sourceColumn: Perfil
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sigla UF'
+		dataType: string
+		lineageTag: 6be247b5-1daa-43a7-83f2-90a251198d98
+		summarizeBy: none
+		sourceColumn: Sigla UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Órgão'
+		dataType: string
+		lineageTag: fe2113b2-eb87-4212-ba42-d7d08a62d24d
+		summarizeBy: none
+		sourceColumn: Código Órgão
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Unidade Gestora'
+		dataType: string
+		lineageTag: 95499703-112e-4ede-9e8e-6f2694ef5374
+		summarizeBy: none
+		sourceColumn: Código Unidade Gestora
+
+		annotation SummarizationSetBy = Automatic
+
+	partition rls_seguranca = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("bY/BisIwEIZfRXpcJLS6dq8VRE+CLHiqHsbOvyXQNGWSPImP4KP4YoboCkv2MDPwM983SdsWjkzAoIgMjR7UOJhJ0CFcVGdNMS92cN7K7Bu9tiMNJx+zzTa2j1TneVtMYLHKTBBooSbB4KAukvM53Q0UWEceg83Pn3wuOKz/CBwJKWOoA/8jeOGM2f0q/f1mY7bex7asy7J8S8KomRiKf5pkcJTxx+fK7w8W9eKrirNafVZlnSSsBXG58ZHBi988s/eL08HzAw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Email = _t, Perfil = _t, #"Sigla UF" = _t, #"Código Órgão" = _t, #"Código Unidade Gestora" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Email", type text}, {"Perfil", type text}, {"Sigla UF", type text}, {"Código Órgão", type text}, {"Código Unidade Gestora", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

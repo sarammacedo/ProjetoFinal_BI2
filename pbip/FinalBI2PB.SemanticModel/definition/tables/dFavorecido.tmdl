@@ -1,0 +1,41 @@
+table dFavorecido
+	lineageTag: f695af0b-92db-445d-90f1-e40e4a90b317
+
+	column 'Código Favorecido'
+		dataType: string
+		lineageTag: 1f7a02c1-47c9-413c-9f86-dfddfcf20c80
+		summarizeBy: none
+		sourceColumn: Código Favorecido
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Favorecido'
+		dataType: string
+		lineageTag: 2b7dd7c5-0d26-44e7-8ca3-c48bef5da873
+		summarizeBy: none
+		sourceColumn: Nome Favorecido
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dFavorecido = m
+		mode: import
+		source =
+				let
+				    Fonte = Folder.Files("C:\Users\claud\Documents\FinalBI2\Dados"),
+				    #"Arquivos Ocultos Filtrados1" = Table.SelectRows(Fonte, each [Attributes]?[Hidden]? <> true),
+				    #"Invocar Função Personalizada1" = Table.AddColumn(#"Arquivos Ocultos Filtrados1", "Transformar Arquivo", each #"Transformar Arquivo"([Content])),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Invocar Função Personalizada1", {"Name", "Nome da Origem"}),
+				    #"Outras Colunas Removidas1" = Table.SelectColumns(#"Colunas Renomeadas1", {"Nome da Origem", "Transformar Arquivo"}),
+				    #"Erros Removidos1" = Table.RemoveRowsWithErrors(#"Outras Colunas Removidas1", {"Transformar Arquivo"}),
+				    #"Coluna de Tabela Expandida1" = Table.ExpandTableColumn(#"Erros Removidos1", "Transformar Arquivo", Table.ColumnNames(#"Transformar Arquivo"(#"Arquivo de Amostra"))),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna de Tabela Expandida1",{{"Nome da Origem", type text}, {"Código Favorecido", type text}, {"Nome Favorecido", type text}, {"Sigla UF", type text}, {"Nome Município", type text}, {"Código Órgão Superior", Int64.Type}, {"Nome Órgão Superior", type text}, {"Código Órgão", Int64.Type}, {"Nome Órgão", type text}, {"Código Unidade Gestora", Int64.Type}, {"Nome Unidade Gestora", type text}, {"Ano e mês do lançamento", type date}, {"Valor Recebido", type number}}),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Tipo Alterado",{"Código Favorecido", "Nome Favorecido"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Outras Colunas Removidas", {"Código Favorecido"}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Duplicatas Removidas", each [Código Favorecido] <> null and [Código Favorecido] <> "")
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

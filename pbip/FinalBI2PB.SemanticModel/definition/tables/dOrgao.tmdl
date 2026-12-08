@@ -1,0 +1,75 @@
+table dOrgao
+	lineageTag: 1570e881-d9d4-44e2-9686-5ee181f977a9
+
+	column 'Código Órgão Superior'
+		dataType: int64
+		formatString: 0
+		lineageTag: e0a0cca1-2839-4522-b837-6bb2dc3249e9
+		summarizeBy: sum
+		sourceColumn: Código Órgão Superior
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Órgão Superior'
+		dataType: string
+		lineageTag: d4ebf264-8672-412a-ab0d-226b8d07b6e5
+		summarizeBy: none
+		sourceColumn: Nome Órgão Superior
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Órgão'
+		dataType: int64
+		formatString: 0
+		lineageTag: 77e60f56-6ab2-4d21-9452-189a29967a08
+		summarizeBy: sum
+		sourceColumn: Código Órgão
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Órgão'
+		dataType: string
+		lineageTag: 1be6a3b8-9050-41da-88e0-6b357abe240a
+		summarizeBy: none
+		sourceColumn: Nome Órgão
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Unidade Gestora'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6810da64-6af6-453e-ac5e-8da6d8967d05
+		summarizeBy: sum
+		sourceColumn: Código Unidade Gestora
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Unidade Gestora'
+		dataType: string
+		lineageTag: e6e47826-d51b-4967-872a-ccc8a832e299
+		summarizeBy: none
+		sourceColumn: Nome Unidade Gestora
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dOrgao = m
+		mode: import
+		source =
+				let
+				    Fonte = Folder.Files("C:\Users\claud\Documents\FinalBI2\Dados"),
+				    #"Arquivos Ocultos Filtrados1" = Table.SelectRows(Fonte, each [Attributes]?[Hidden]? <> true),
+				    #"Invocar Função Personalizada1" = Table.AddColumn(#"Arquivos Ocultos Filtrados1", "Transformar Arquivo", each #"Transformar Arquivo"([Content])),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Invocar Função Personalizada1", {"Name", "Nome da Origem"}),
+				    #"Outras Colunas Removidas1" = Table.SelectColumns(#"Colunas Renomeadas1", {"Nome da Origem", "Transformar Arquivo"}),
+				    #"Erros Removidos1" = Table.RemoveRowsWithErrors(#"Outras Colunas Removidas1", {"Transformar Arquivo"}),
+				    #"Coluna de Tabela Expandida1" = Table.ExpandTableColumn(#"Erros Removidos1", "Transformar Arquivo", Table.ColumnNames(#"Transformar Arquivo"(#"Arquivo de Amostra"))),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna de Tabela Expandida1",{{"Nome da Origem", type text}, {"Código Favorecido", type text}, {"Nome Favorecido", type text}, {"Sigla UF", type text}, {"Nome Município", type text}, {"Código Órgão Superior", Int64.Type}, {"Nome Órgão Superior", type text}, {"Código Órgão", Int64.Type}, {"Nome Órgão", type text}, {"Código Unidade Gestora", Int64.Type}, {"Nome Unidade Gestora", type text}, {"Ano e mês do lançamento", type date}, {"Valor Recebido", type number}}),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Tipo Alterado",{"Código Órgão Superior", "Nome Órgão Superior", "Código Órgão", "Nome Órgão", "Código Unidade Gestora", "Nome Unidade Gestora"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Outras Colunas Removidas", {"Código Órgão Superior"})
+				in
+				    #"Duplicatas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,48 @@
+role gestor
+	modelPermission: read
+
+	tablePermission rls_seguranca = [Email] = USERPRINCIPALNAME()
+
+	tablePermission fRecebimentos =
+			COUNTROWS(
+			    FILTER(
+			        rls_seguranca,
+			        rls_seguranca[Email] = USERPRINCIPALNAME()
+			            && ( rls_seguranca[Sigla UF] = "*"
+			                 || rls_seguranca[Sigla UF] = fRecebimentos[Sigla UF] )
+			            && ( rls_seguranca[Código Órgão] = "*"
+			                 || rls_seguranca[Código Órgão] = FORMAT(fRecebimentos[Código Órgão], "0") )
+			            && ( rls_seguranca[Código Unidade Gestora] = "*"
+			                 || rls_seguranca[Código Unidade Gestora] = FORMAT(fRecebimentos[Código Unidade Gestora], "0") )
+			    )
+			) > 0
+
+	tablePermission dLocalidade =
+			VAR UF = dLocalidade[Sigla UF]
+			RETURN
+			COUNTROWS(
+			    FILTER(
+			        rls_seguranca,
+			        rls_seguranca[Email] = USERPRINCIPALNAME()
+			            && ( rls_seguranca[Sigla UF] = "*"
+			                 || rls_seguranca[Sigla UF] = UF )
+			    )
+			) > 0
+
+	tablePermission dOrgao =
+			VAR Orgao = FORMAT(dOrgao[Código Órgão], "0")
+			VAR Unidade = FORMAT(dOrgao[Código Unidade Gestora], "0")
+			RETURN
+			COUNTROWS(
+			    FILTER(
+			        rls_seguranca,
+			        rls_seguranca[Email] = USERPRINCIPALNAME()
+			            && ( rls_seguranca[Código Órgão] = "*"
+			                 || rls_seguranca[Código Órgão] = Orgao )
+			            && ( rls_seguranca[Código Unidade Gestora] = "*"
+			                 || rls_seguranca[Código Unidade Gestora] = Unidade )
+			    )
+			) > 0
+
+	annotation PBI_Id = d6395f94041d4bbab4175510ae9f9865
+

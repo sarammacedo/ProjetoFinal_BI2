@@ -1,0 +1,71 @@
+expression Parâmetro1 = #"Arquivo de Amostra" meta [IsParameterQuery=true, BinaryIdentifier=#"Arquivo de Amostra", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 40f0c26c-08da-4205-b332-2bff421885c4
+	queryGroup: 'Transformar Arquivo de Dados\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Exception
+
+	annotation PBI_NavigationStepName = Navegação
+
+expression 'Arquivo de Amostra' =
+		let
+		    Fonte = Folder.Files("C:\Users\claud\Documents\FinalBI2\Dados"),
+		    Navegação1 = Fonte{0}[Content]
+		in
+		    Navegação1
+	lineageTag: f95080dc-458e-426b-bbac-571a04110770
+	queryGroup: 'Transformar Arquivo de Dados\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transformar o Arquivo de Exemplo' =
+		let
+		    Fonte = Csv.Document(Parâmetro1,[Delimiter=";", Columns=12, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+		in
+		    #"Cabeçalhos Promovidos"
+	lineageTag: bedb0218-41a3-4dad-ac6c-2cbf81f1df3a
+	queryGroup: 'Transformar Arquivo de Dados'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transformar Arquivo' =
+		let
+		    Fonte = (Parâmetro1 as binary) => let
+		    Fonte = Csv.Document(Parâmetro1,[Delimiter=";", Columns=12, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+		in
+		    #"Cabeçalhos Promovidos"
+		in
+		    Fonte
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transformar o Arquivo de Exemplo""}" ]
+	lineageTag: 8276f9f2-4cf4-429c-9fea-4f26aef18ff3
+	queryGroup: 'Transformar Arquivo de Dados\Consultas Auxiliares'
+
+	annotation PBI_ResultType = Function
+
+expression Dcalendarios =
+		let
+		    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WSlSKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+		    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+		in
+		    #"Colunas Removidas"
+	lineageTag: 31638149-0931-40cc-87c0-c2b25256235e
+
+	annotation PBI_ResultType = Table
+
+expression Dcalendario =
+		let
+		    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WSlSKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+		    #"Data Analisada Inserida" = Table.AddColumn(#"Tipo Alterado", "Analisar", each Date.From(DateTimeZone.From([Coluna 1])), type date),
+		    #"Ano Inserido" = Table.AddColumn(#"Data Analisada Inserida", "Ano", each Date.Year([Analisar]), Int64.Type),
+		    #"Colunas Removidas" = Table.RemoveColumns(#"Ano Inserido",{"Analisar", "Ano", "Coluna 1"})
+		in
+		    #"Colunas Removidas"
+	lineageTag: e73ad8f1-96fa-47a3-a295-c7dc5dc478eb
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

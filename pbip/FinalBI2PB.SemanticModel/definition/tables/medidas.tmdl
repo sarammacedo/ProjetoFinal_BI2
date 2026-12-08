@@ -1,0 +1,148 @@
+table medidas
+	lineageTag: de0a0da5-77ff-4bd6-96eb-467f3b03214a
+
+	measure 'Total Recebido' =
+			
+			SUM(fRecebimentos[Valor Recebido])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: b0d11f06-204c-4f56-b3a6-dc858a1c2e61
+
+	measure 'Média por Lançamento' =
+			
+			AVERAGE(fRecebimentos[Valor Recebido])
+		lineageTag: 96112687-ba0d-4316-98dc-a6e48b28024b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Qtd Lançamentos' =
+			
+			COUNTROWS(fRecebimentos)
+		formatString: 0
+		lineageTag: 2997159c-573b-40f5-91b9-bea4eb2b73b0
+
+	measure 'Qtd Favorecidos' =
+			
+			DISTINCTCOUNT(fRecebimentos[Código Favorecido])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 131eceba-f704-4621-a12e-454b8abde40f
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-US"}
+
+	measure 'Total Recebido YTD' =
+			
+			CALCULATE(
+			    [Total Recebido],
+			    DATESYTD(fRecebimentos[Ano e mês do lançamento])
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 60a896a9-4243-4131-a125-bc74ff6adf77
+
+	measure 'Variação MoM %' =
+			
+			VAR Atual = [Total Recebido]
+			VAR Anterior =
+			    CALCULATE(
+			        [Total Recebido],
+			        DATEADD(fRecebimentos[Ano e mês do lançamento], -1, MONTH)
+			    )
+			RETURN
+			    IF(
+			        NOT ISBLANK(Atual) && NOT ISBLANK(Anterior),
+			        DIVIDE(Atual - Anterior, Anterior)
+			    )
+		formatString: \$#,0.000;(\$#,0.000);\$#,0.000
+		lineageTag: 6bf35f24-3ce2-4380-9961-d7377c80aa8c
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-US"}
+
+	measure 'Variação YoY %' =
+			
+			VAR Atual = [Total Recebido]
+			VAR AnoAnterior =
+			    CALCULATE(
+			        [Total Recebido],
+			        SAMEPERIODLASTYEAR(fRecebimentos[Ano e mês do lançamento])
+			    )
+			RETURN
+			    IF(
+			        NOT ISBLANK(Atual) && NOT ISBLANK(AnoAnterior),
+			        DIVIDE(Atual - AnoAnterior, AnoAnterior)
+			    )
+		formatString: \$#,0.000;(\$#,0.000);\$#,0.000
+		lineageTag: aba49873-dc51-4344-9756-7dc55117acfc
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-US"}
+
+	measure 'Total Geral' =
+			
+			CALCULATE(
+			    [Total Recebido],
+			    REMOVEFILTERS()
+			)
+		lineageTag: 0c077a03-5f4a-4eef-9a4f-c94ba200c690
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Acima de 10 mil' =
+			
+			CALCULATE(
+			    [Total Recebido],
+			    fRecebimentos[Valor Recebido] > 10000
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 27ed1e8b-b46e-4e11-96e2-55c0df6aab78
+
+	measure 'Total Centro-Oeste' = ```
+			
+			CALCULATE(
+			    [Total Recebido],
+			    KEEPFILTERS(dLocalidade[Sigla UF] IN {"DF", "GO", "MT", "MS"})
+			)   
+			```
+		lineageTag: e8a388c6-d27d-4cd0-bbf2-4e0931a6cc33
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Órgão Superior' =
+			
+			CALCULATE(
+			    [Total Recebido],
+			    ALLEXCEPT(dOrgao, dOrgao[Nome Órgão Superior])
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 7f31d5e0-fbbe-4fbb-b9c6-7be124bc7bcf
+
+	measure 'Maior Recebimento' =
+			
+			MAX(fRecebimentos[Valor Recebido])
+		formatString: \$#,0.000;(\$#,0.000);\$#,0.000
+		lineageTag: 50abc145-69ec-4ac1-8548-239f7683cc1f
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-US"}
+
+	measure 'Total Demais Regiões' =
+			
+			[Total Geral] - [Total Centro-Oeste]
+		lineageTag: 1f909f62-6e09-45ba-8ee2-3948d0521801
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Centro-Oeste' =
+			
+			DIVIDE([Total Centro-Oeste], [Total Geral])
+		lineageTag: c9a3063c-480d-4c40-b022-f96f3228bfa6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+
