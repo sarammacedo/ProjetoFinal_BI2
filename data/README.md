@@ -3,10 +3,10 @@
 ## Origem
 Portal da Transparência do Governo Federal, mantido pela Controladoria-Geral da União (CGU), na consulta de **recursos recebidos por favorecido**. Os registros vêm do SIAFI, o sistema de execução financeira da União. Cada linha traz o mês do lançamento, o favorecido, a localidade, o órgão pagador e o valor recebido.
 
-- **Link do dataset:** COLAR AQUI O LINK EXATO DA CONSULTA/DOWNLOAD USADO
+- **Link do dataset:** (https://portaldatransparencia.gov.br/download-de-dados/despesas-favorecidos)
 - **Site:** https://portaldatransparencia.gov.br
-- **Data de obtenção:** COLAR AQUI A DATA EM QUE BAIXARAM
-- **Licença / uso:** dados públicos do Governo Federal, divulgados conforme a Lei de Acesso à Informação (Lei nº 12.527/2011). CONFIRMAR NO SITE A LICENÇA INDICADA PARA O CONJUNTO.
+- **Data de obtenção:** 07/12/2026
+- **Licença / uso:** dados públicos do Governo Federal, divulgados conforme a Lei de Acesso à Informação (Lei nº 12.527/2011). 
 
 ## Conteúdo usado
 - Período: jan e fev de 2024, 2025 e 2026.
