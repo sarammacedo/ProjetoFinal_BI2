@@ -1,4 +1,4 @@
-﻿# Dashboard de Recebimentos de Recursos Federais
+# Dashboard de Recebimentos de Recursos Federais
 
 Projeto Final de BI II (CEUB): solução de Business Intelligence de ponta a ponta em Power BI, do problema de negócio ao dashboard com segurança por perfil.
 
@@ -30,8 +30,8 @@ Três páginas: **Visão Executiva**, **Análise Operacional** e **Drill-Down**.
 
 ## Como abrir o projeto
 1. Instale o Power BI Desktop e ative **Arquivo > Opções > Recursos em versão prévia > Power BI Project (.pbip) save option**.
-2. Clone este repositório: `git clone <URL_DO_REPOSITORIO>`
-3. Abra o arquivo `pbip/<NOME_DO_PROJETO>.pbip` no Power BI Desktop.
+2. Clone este repositório: `git clone https://github.com/sarammacedo/ProjetoFinal_BI2.git`
+3. Abra o arquivo `pbip/FinalBI2PB.pbip` no Power BI Desktop.
 4. Se o Power BI pedir, aponte o caminho dos arquivos de dados conforme [`data/README.md`](data/README.md).
 5. Para testar a segurança, use **Modelagem > Exibir como** (ver [`docs/rls.md`](docs/rls.md)).
 
